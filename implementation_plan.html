@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VartaLab – Implementation Plan</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0E1A;
+      color: #F1F5F9;
+      padding: 48px 56px;
+      line-height: 1.7;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #06B6D4, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    h1 + p {
+      font-size: 15px;
+      color: #94A3B8;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #F1F5F9;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #06B6D4;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    p, li {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    li { margin-bottom: 4px; }
+
+    strong { color: #F1F5F9; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #1E2340;
+      color: #22D3EE;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1E293B;
+      margin: 28px 0;
+    }
+
+    .diagram-container {
+      background: #111827;
+      border: 1px solid #1E293B;
+      border-radius: 12px;
+      padding: 32px;
+      margin: 20px 0 28px;
+      text-align: center;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    th {
+      background: #1A1F35;
+      color: #22D3EE;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 16px;
+      border: 1px solid #1E293B;
+    }
+
+    td {
+      padding: 10px 16px;
+      border: 1px solid #1E293B;
+      color: #CBD5E1;
+    }
+
+    tr:nth-child(even) td { background: rgba(30, 35, 64, 0.4); }
+
+    .note-box {
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 3px solid #06B6D4;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    .note-box strong { color: #06B6D4; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.15);
+      color: #22D3EE;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .badge-modify {
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+    }
+
+    @media print {
+      body {
+        background: #0A0E1A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 32px 40px;
+      }
+    }
+
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #1E293B;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>VartaLab – Secure P2P Mesh Communication Platform</h1>
+  <p>Build a dark-themed, premium mobile app for <strong>encrypted peer-to-peer messaging</strong> that works without internet via Wi-Fi Direct. Devices communicate directly and <strong>relay messages through intermediate nodes</strong> (mesh networking) so user1→user3 goes through user2 if not in direct range.</p>
+
+  <h2>Architecture Overview</h2>
+
+  <div class="diagram-container">
+    <div class="mermaid">
+      graph LR
+        A["📱 Device A"] <-->|"Wi-Fi Direct"| B["📱 Device B"]
+        B <-->|"Wi-Fi Direct"| C["📱 Device C"]
+        A -.->|"Relayed via B"| C
+
+        style A fill:#1A1F35,stroke:#06B6D4,color:#F1F5F9
+        style B fill:#1A1F35,stroke:#8B5CF6,color:#F1F5F9
+        style C fill:#1A1F35,stroke:#06B6D4,color:#F1F5F9
+    </div>
+  </div>
+
+  <h3>Mesh Protocol (Flooding with TTL)</h3>
+  <ol>
+    <li>Each device has a unique <code>deviceId</code> (UUID generated on first launch)</li>
+    <li>Messages carry: <code>id</code>, <code>senderId</code>, <code>targetId</code>, <code>content</code>, <code>ttl</code>, <code>timestamp</code></li>
+    <li>On receive: if <code>targetId === myId</code>, deliver to UI; otherwise decrement TTL and forward to all other connected peers</li>
+    <li>Message deduplication via a Set of seen message IDs</li>
+  </ol>
+
+  <hr>
+
+  <h2>Proposed Changes</h2>
+
+  <h3>Design System</h3>
+  <h4><span class="badge">NEW</span> theme.ts</h4>
+  <p>Dark color palette (deep navy, electric cyan accents), font sizes, spacing, border radii, and glow shadow styles.</p>
+
+  <hr>
+
+  <h3>Mesh Networking Layer</h3>
+
+  <h4><span class="badge">NEW</span> MeshService.ts</h4>
+  <p>Core mesh networking service wrapping <code>react-native-wifi-p2p</code>:</p>
+  <ul>
+    <li><strong><code>initialize()</code></strong> – init Wi-Fi P2P, request permissions</li>
+    <li><strong><code>startDiscovery()</code></strong> – discover nearby peers</li>
+    <li><strong><code>connectToPeer()</code></strong> – connect to a discovered peer</li>
+    <li><strong><code>sendMeshMessage(targetId, content)</code></strong> – send with routing header</li>
+    <li><strong><code>onMessageReceived(callback)</code></strong> – listener; auto-relays if not for this device</li>
+    <li><strong><code>getConnectedPeers()</code></strong> – list connected devices</li>
+    <li>Flooding relay: forwards messages to all peers when target ≠ self, with TTL decrement and dedup</li>
+  </ul>
+
+  <h4><span class="badge">NEW</span> CryptoService.ts</h4>
+  <p>XOR cipher + Base64 encoding for message encryption (hackathon-grade; demonstrates the concept of E2E encryption without heavy native crypto dependencies).</p>
+
+  <h4><span class="badge">NEW</span> DeviceIdentity.ts</h4>
+  <p>Generates and persists a unique device UUID + display name using AsyncStorage.</p>
+
+  <hr>
+
+  <h3>Screens</h3>
+
+  <h4><span class="badge">NEW</span> HomeScreen.tsx</h4>
+  <p>Premium dark landing page with animated glow, pulsing shield icon, "Start Secure Chat" CTA, and feature capability pills.</p>
+
+  <h4><span class="badge">NEW</span> ChatListScreen.tsx</h4>
+  <ul>
+    <li>Discovery panel: shows nearby discovered peers</li>
+    <li>Connect button per peer</li>
+    <li>Active connections list → tap to open chat</li>
+    <li>Floating "Scan for Peers" button</li>
+  </ul>
+
+  <h4><span class="badge">NEW</span> ChatScreen.tsx</h4>
+  <ul>
+    <li>Real message exchange via <code>MeshService.sendMeshMessage()</code></li>
+    <li>Message bubbles (sent = cyan, received = dark grey)</li>
+    <li>Encryption indicator in header</li>
+    <li>Messages auto-relay to target if not directly connected</li>
+  </ul>
+
+  <hr>
+
+  <h3>Navigation</h3>
+  <h4><span class="badge">NEW</span> navigation.tsx</h4>
+  <p>React Navigation stack: Home → ChatList → Chat.</p>
+
+  <hr>
+
+  <h3>Entry Point</h3>
+  <h4><span class="badge badge-modify">MODIFY</span> App.tsx</h4>
+  <p>Wire navigation + SafeAreaProvider + dark StatusBar.</p>
+
+  <hr>
+
+  <h3>Dependencies</h3>
+  <table>
+    <thead>
+      <tr><th>Package</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>react-native-wifi-p2p</code></td><td>Wi-Fi Direct P2P communication</td></tr>
+      <tr><td><code>@react-native-async-storage/async-storage</code></td><td>Persist device identity</td></tr>
+      <tr><td><code>@react-navigation/native</code></td><td>Navigation container</td></tr>
+      <tr><td><code>@react-navigation/native-stack</code></td><td>Stack navigator</td></tr>
+      <tr><td><code>react-native-screens</code></td><td>Native screen optimization</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>Verification Plan</h2>
+
+  <h3>Manual Verification (2+ Android devices)</h3>
+  <ol>
+    <li>Install app on 2+ Android devices</li>
+    <li>Both devices tap "Start Secure Chat" → see ChatList</li>
+    <li>Tap "Scan for Peers" → devices discover each other</li>
+    <li>Connect → open chat → send messages back and forth</li>
+    <li><strong>Mesh relay test</strong>: Add a 3rd device, move device A out of range of C but keep B in range of both → A's messages to C route through B</li>
+  </ol>
+
+  <div class="note-box">
+    <strong>⚠️ Important:</strong> Wi-Fi Direct requires Android physical devices (not emulator). You need 2+ phones to test real P2P communication. For single-device testing, the UI and navigation flow can be verified on an emulator.
+  </div>
+
+  <div class="page-footer">
+    VartaLab · Hackathon Implementation Plan · March 2026
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#1A1F35',
+        primaryTextColor: '#F1F5F9',
+        primaryBorderColor: '#06B6D4',
+        lineColor: '#06B6D4',
+        secondaryColor: '#111827',
+        tertiaryColor: '#1E2340',
+        fontSize: '14px',
+      }
+    });
+  </script>
+</body>
+</html>
